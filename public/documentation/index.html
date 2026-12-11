@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<title>ShotLab · Documentation</title>
+<meta name="description" content="A phone-first basketball form lab that tracks your body on-device and turns each jump shot into repeatable angles, timing and drift, compared with your own makes.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index,follow">
+<style>
+/* harsh.bet docs kit v1. One self-contained page per app; edit --accent per app. */
+:root{
+  --accent:#b8480d;--accent-ink:var(--accent);
+  --bg:#f7f7f5;--panel:#ffffff;--panel-2:#f1f1ee;--ink:#17181b;--ink-2:#4a4d55;--ink-3:#7a7e88;
+  --line:#e3e3df;--code:#f3f2ee;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
+  --soft:color-mix(in oklab,var(--accent) 12%,transparent);
+  --soft-2:color-mix(in oklab,var(--accent) 22%,transparent);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){:root{--accent-ink:color-mix(in oklab,var(--accent) 50%,#fff);
+  --bg:#0e0f12;--panel:#16181d;--panel-2:#1c1f25;--ink:#eceef2;--ink-2:#b7bcc6;--ink-3:#868c98;
+  --line:#272b33;--code:#1b1e24;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:hidden}
+a{color:var(--accent-ink);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--panel);padding:8px 12px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);
+  background:color-mix(in oklab,var(--bg) 82%,transparent);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;color:var(--ink);text-decoration:none;min-width:0}
+.dot{width:22px;height:22px;border-radius:7px;background:var(--accent);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);flex:none}
+.brand small{color:var(--ink-3);font-weight:500}
+.bar .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);text-decoration:none;font-size:14px;font-weight:550;white-space:nowrap}
+.btn:hover{border-color:var(--accent-ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent-ink);color:#fff}
+
+/* hero */
+.hero{max-width:1180px;margin:0 auto;padding:44px 20px 8px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent-ink);background:var(--soft);padding:7px 10px;border-radius:999px}
+.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.05;letter-spacing:-.02em;margin:16px 0 10px}
+.hero p.lede{font-size:clamp(17px,2.2vw,20px);color:var(--ink-2);max-width:760px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:13px;padding:5px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--ink-2)}
+
+/* layout */
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px}
+nav.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;font-size:14px}
+nav.toc b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin-bottom:8px}
+nav.toc a{display:block;padding:6px 10px;border-left:2px solid var(--line);color:var(--ink-2);text-decoration:none}
+nav.toc a.on{color:var(--ink);border-left-color:var(--accent-ink);background:var(--soft);border-radius:0 8px 8px 0}
+nav.toc details summary{display:none}
+main{min-width:0}
+section{scroll-margin-top:80px;padding-top:8px;margin-bottom:56px}
+h2{font-size:clamp(24px,3.2vw,30px);letter-spacing:-.01em;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+h2 .n{font:600 13px/1 var(--mono);color:var(--accent-ink);background:var(--soft);padding:6px 8px;border-radius:8px}
+h3{font-size:19px;margin:28px 0 8px}
+h4{font-size:15px;margin:18px 0 6px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em}
+.sub{color:var(--ink-2);margin:0 0 18px}
+p,li{color:var(--ink)}
+ul,ol{padding-left:22px}
+li+li{margin-top:4px}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+
+/* cards */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 14px;box-shadow:var(--shadow)}
+.card h4{margin:0 0 6px;text-transform:none;letter-spacing:0;font-size:16px;color:var(--ink)}
+.card p{margin:0;color:var(--ink-2);font-size:15px}
+.card .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--accent-ink);margin-bottom:10px;font-size:18px}
+.stat{font:700 clamp(24px,3vw,30px)/1.1 var(--sans);letter-spacing:-.02em}
+.stat+small{color:var(--ink-3);font-size:13px}
+
+/* flow diagram */
+.flow{display:flex;align-items:stretch;gap:0;margin:20px 0;overflow-x:auto;padding-bottom:4px}
+.flow .step{flex:1 1 0;min-width:150px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;position:relative}
+.flow .step b{display:block;font-size:15px}
+.flow .step span{display:block;color:var(--ink-2);font-size:13.5px;margin-top:4px}
+.flow .step .k{font:600 11px/1 var(--mono);color:var(--accent-ink);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;display:block}
+.flow .arrow{flex:0 0 28px;display:grid;place-items:center;color:var(--ink-3)}
+.flow .arrow::before{content:"→";font-size:20px}
+@media (max-width:760px){.flow{flex-direction:column}.flow .arrow{flex-basis:26px}.flow .arrow::before{content:"↓"}}
+
+/* callouts */
+.note{border:1px solid var(--soft-2);background:var(--soft);border-radius:var(--r);padding:14px 16px;margin:18px 0}
+.note.warn{border-color:color-mix(in oklab,#d97706 40%,transparent);background:color-mix(in oklab,#d97706 10%,transparent)}
+.note b:first-child{display:block;margin-bottom:2px}
+.note p{margin:4px 0 0}
+
+/* math */
+.eq{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:14px 16px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.15em}
+.eq .cap{display:block;font-size:13px;color:var(--ink-3);margin-top:8px}
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",serif}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin:16px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);background:var(--panel-2)}
+tr:last-child td{border-bottom:0}
+td code,li code,p code{font:13.5px var(--mono);background:var(--code);padding:1px 5px;border-radius:5px;word-break:break-word}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:13px/1.55 var(--mono)}
+
+/* key-value + tags */
+dl.kv{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:14px 0}
+dl.kv dt{font-weight:600}
+dl.kv dd{margin:0;color:var(--ink-2)}
+@media (max-width:560px){dl.kv{grid-template-columns:1fr}dl.kv dd{margin-bottom:8px}}
+.tag{display:inline-block;font:600 12px/1 var(--sans);padding:5px 8px;border-radius:6px;background:var(--panel-2);border:1px solid var(--line);color:var(--ink-2);margin:2px 4px 2px 0}
+.tag.a{background:var(--soft);border-color:var(--soft-2);color:var(--accent-ink)}
+
+/* numbered steps */
+ol.steps{list-style:none;padding:0;counter-reset:s;margin:16px 0}
+ol.steps>li{counter-increment:s;position:relative;padding:2px 0 14px 44px;margin:0}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--accent-ink);font:700 13px/28px var(--sans);text-align:center}
+ol.steps>li::after{content:"";position:absolute;left:13.5px;top:32px;bottom:2px;width:1px;background:var(--line)}
+ol.steps>li:last-child::after{display:none}
+
+/* faq */
+details.faq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+details.faq summary{cursor:pointer;font-weight:600;list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";float:right;color:var(--ink-3)}
+details.faq[open] summary::after{content:"–"}
+figure{margin:18px 0}
+figure svg{max-width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--ink-3);margin-top:6px}
+
+footer{border-top:1px solid var(--line);color:var(--ink-3);font-size:14px}
+footer .in{max-width:1180px;margin:0 auto;padding:24px 20px calc(32px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+
+/* phone */
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr;gap:12px;padding-top:12px}
+  nav.toc{position:static;max-height:none}
+  nav.toc details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  nav.toc details summary{display:block;cursor:pointer;font-weight:600}
+  nav.toc b{display:none}
+  nav.toc details[open] summary{margin-bottom:8px}
+  .hero{padding-top:28px}
+  .brand small{display:none}
+}
+@media print{.bar,nav.toc{display:none}.wrap{display:block}body{background:#fff}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../"><span class="dot" aria-hidden="true"></span>ShotLab <small>Documentation</small></a>
+  <span class="sp"></span>
+  <a class="btn primary" href="../">Open ShotLab</a>
+</div></header>
+
+<div class="hero">
+  <span class="eyebrow">Documentation</span>
+  <h1>ShotLab</h1>
+  <p class="lede">A phone-first basketball form lab that tracks your body on-device and turns each jump shot into repeatable angles, timing and drift, compared with your own makes.</p>
+  <div class="meta"><span class="chip">harsh.bet/shotlab</span><span class="chip">Updated December 11, 2026</span></div>
+</div>
+
+<div class="wrap">
+  <nav class="toc" aria-label="On this page"><details open><summary>Contents</summary><b>On this page</b>
+    <!-- TOC links are filled in by the script below from the section headings -->
+  </details></nav>
+  <main id="content">
+    <section id="overview">
+      <h2>Overview</h2>
+      <p class="sub">ShotLab is a phone-first basketball form lab. It finds your body in a short clip of one jump shot, turns 33 pose landmarks into repeatable angles and ratios, and compares each rep with your own makes. Pose tracking and every calculation run on the device.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">🎥</div><h4>Analyze</h4><p>Record or choose a clip of one shot. The pose model tracks it frame by frame, then the app finds load, release and landing.</p></div>
+        <div class="card"><div class="ico">📐</div><h4>Form snapshot</h4><p>Eleven measurements, from release elbow angle to landing drift, shown on cards and against your average make.</p></div>
+        <div class="card"><div class="ico">🏷️</div><h4>Label the rep</h4><p>Mark it Made, Missed or Not sure, add an optional note, and save. Labels are what build your baseline.</p></div>
+        <div class="card"><div class="ico">📚</div><h4>History</h4><p>Every shot with filters for all, makes and misses, plus a makes-versus-misses comparison table.</p></div>
+        <div class="card"><div class="ico">🧭</div><h4>Coaching signal</h4><p>Once you have three makes and three misses, the metric that best separates them is named.</p></div>
+        <div class="card"><div class="ico">☁️</div><h4>Optional sync</h4><p>Sign in with Google to sync shot summaries. Uploading original clips is a separate opt-in.</p></div>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="stat">33</div><small>body landmarks per frame from the pose model</small></div>
+        <div class="card"><div class="stat">11</div><small>shot metrics compared between makes and misses</small></div>
+        <div class="card"><div class="stat">600</div><small>maximum frames analyzed per clip, from clips up to 60 s</small></div>
+        <div class="card"><div class="stat">0</div><small>pose frames sent to the cloud. They never leave the device.</small></div>
+      </div>
+      <div class="note"><b>Useful, not laboratory 3D</b><p>A single phone measures repeatable 2D angles and relative movement when the camera stays fixed. Distances are reported in shoulder widths, not centimeters. The release point is estimated from body motion; the ball and rim are not tracked yet, so there is no arc measurement and no automatic make detection.</p></div>
+    </section>
+
+    <section id="use">
+      <h2>How to use it</h2>
+      <p class="sub">Set the phone once, then repeat: film, analyze, label.</p>
+      <div class="flow">
+        <div class="step"><span class="k">Film</span><b>One shot per clip</b><span>Landscape, fixed, about chest height, side or 45° view, full body and hoop in frame.</span></div>
+        <div class="arrow"></div>
+        <div class="step"><span class="k">Analyze</span><b>Pose tracking</b><span>A progress bar counts frames. Cancel, or leave the screen, to stop.</span></div>
+        <div class="arrow"></div>
+        <div class="step"><span class="k">Check</span><b>Release frame</b><span>Drag the frame slider if the ball left your hand earlier or later.</span></div>
+        <div class="arrow"></div>
+        <div class="step"><span class="k">Label</span><b>Made or missed</b><span>Add a note if you want, then save.</span></div>
+      </div>
+      <ol class="steps">
+        <li><b>Open Analyze.</b> Tap <i>Choose video</i>. On a phone this can open the camera or the library.</li>
+        <li><b>Run the analysis.</b> Tap <i>Analyze form</i>. The first run downloads the pose model; after that it is cached.</li>
+        <li><b>Review the result.</b> The top card shows a pose-quality percentage. The release slider has tick marks for Load, Release and Landing, and moving it recalculates every metric instantly. The skeleton overlay is drawn when the video sits within 150 ms of the chosen release.</li>
+        <li><b>Compare.</b> The comparison table lists this shot next to your makes average for each metric.</li>
+        <li><b>Save.</b> Choose Made, Missed or Not sure. The Lab screen then updates shots logged, make rate and average consistency.</li>
+      </ol>
+      <div class="tbl"><table>
+        <thead><tr><th>Screen</th><th>What it shows</th></tr></thead>
+        <tbody>
+          <tr><td>Lab</td><td>Shots logged, make rate, average consistency, the coaching signal and filming tips.</td></tr>
+          <tr><td>Analyze</td><td>Clip picker, progress, release control, form snapshot, comparison table and the label-and-save panel.</td></tr>
+          <tr><td>History</td><td>Shot list with All / Makes / Misses filters, a makes-versus-misses table, and a detail view with delete.</td></tr>
+          <tr><td>Settings</td><td>Google sync, video storage switches, shooting side, analysis sample rate, pose overlay, install help and a privacy note.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="pipeline">
+      <h2>How analysis works</h2>
+      <p class="sub">A clip goes from video to metrics without leaving the browser. The model runs in a Web Worker so the page stays responsive.</p>
+      <div class="flow">
+        <div class="step"><span class="k">1</span><b>Plan samples</b><span>Pick timestamps at the chosen rate, capped at 600 frames.</span></div>
+        <div class="arrow"></div>
+        <div class="step"><span class="k">2</span><b>Grab frames</b><span>Seek the video, downscale so the long edge is at most 720 px.</span></div>
+        <div class="arrow"></div>
+        <div class="step"><span class="k">3</span><b>Detect pose</b><span>Pose Landmarker Lite (float16) in a worker, GPU first, CPU fallback.</span></div>
+        <div class="arrow"></div>
+        <div class="step"><span class="k">4</span><b>Find phases</b><span>Shooting side, release, load, takeoff, peak, landing.</span></div>
+        <div class="arrow"></div>
+        <div class="step"><span class="k">5</span><b>Measure</b><span>Angles, ratios, timing, confidence and consistency.</span></div>
+      </div>
+      <dl class="kv">
+        <dt>Model</dt><dd>MediaPipe Pose Landmarker Lite, float16, one pose, video running mode, 0.5 detection, presence and tracking confidence. Model and WebAssembly files ship with the app.</dd>
+        <dt>Per frame</dt><dd>33 normalized image landmarks (x, y in 0–1, plus relative depth and visibility) and 33 world landmarks in meters.</dd>
+        <dt>Serial work</dt><dd>One frame is sent to the worker at a time, so a phone never builds an inference queue. Each frame bitmap is transferred, not copied, and closed after use.</dd>
+        <dt>Usable frames</dt><dd>Frames with fewer than 29 landmarks are dropped. With fewer than 3 usable frames the clip is rejected.</dd>
+        <dt>Visibility gate</dt><dd>A landmark counts only when its visibility is at least 0.35.</dd>
+      </dl>
+      <h3>Sampling plan</h3>
+      <p>For a clip of <i>D</i> seconds (at most 60), a requested rate <i>f</i> (the sample-rate setting, 10–30 fps, default 30) and a frame cap <i>N</i> = 600:</p>
+      <div class="eq"><math display="block"><mrow><msub><mi>f</mi><mtext>s</mtext></msub><mo>=</mo><mo>min</mo><mrow><mo>(</mo><mi>f</mi><mo>,</mo><mspace width="0.3em"/><mo>max</mo><mrow><mo>(</mo><mfrac><mi>N</mi><mi>D</mi></mfrac><mo>,</mo><mspace width="0.3em"/><msub><mi>f</mi><mtext>floor</mtext></msub><mo>)</mo></mrow><mo>)</mo></mrow><mspace width="2em"/><msub><mi>f</mi><mtext>floor</mtext></msub><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left"><mtr><mtd><mo>min</mo><mo>(</mo><mn>4</mn><mo>,</mo><mi>f</mi><mo>)</mo></mtd><mtd><mtext>if </mtext><mn>4</mn><mi>D</mi><mo>≤</mo><mi>N</mi></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mtext>otherwise</mtext></mtd></mtr></mtable></mrow></mrow></math><span class="cap">app/lib/pose-engine.ts: planSampleTimes. Samples sit every 1/fs seconds from 0, plus the last moment of the clip; timestamps are rounded to whole milliseconds and kept strictly increasing, as the model requires.</span></div>
+      <p>A 4-second clip at the default 30 fps gives about 120 frames. The summary also reports the rate actually achieved, 1000 divided by the median gap between frame timestamps in milliseconds.</p>
+    </section>
+
+    <section id="math">
+      <h2>Shot math</h2>
+      <p class="sub">Everything below comes from app/lib/metrics.ts. Image coordinates have y growing downward, so “up” means a smaller y.</p>
+      <h3>Joint angles</h3>
+      <p>For three landmarks with the joint as vertex <i>V</i>, the angle uses 3D world coordinates when all three are visible, and falls back to image coordinates otherwise:</p>
+      <div class="eq"><math display="block"><mrow><mi>θ</mi><mo>=</mo><mfrac><mn>180</mn><mi>π</mi></mfrac><mo>·</mo><mo>arccos</mo><mrow><mo>(</mo><mfrac><mrow><mi mathvariant="bold">a</mi><mo>·</mo><mi mathvariant="bold">b</mi></mrow><mrow><mo>‖</mo><mi mathvariant="bold">a</mi><mo>‖</mo><mspace width="0.1em"/><mo>‖</mo><mi mathvariant="bold">b</mi><mo>‖</mo></mrow></mfrac><mo>)</mo></mrow><mspace width="2em"/><mi mathvariant="bold">a</mi><mo>=</mo><msub><mi>P</mi><mn>1</mn></msub><mo>−</mo><mi>V</mi><mo>,</mo><mspace width="0.5em"/><mi mathvariant="bold">b</mi><mo>=</mo><msub><mi>P</mi><mn>3</mn></msub><mo>−</mo><mi>V</mi></mrow></math><span class="cap">The cosine is clamped to [−1, 1]; a near-zero limb length gives no value. 180° is a straight joint.</span></div>
+      <h3>Shooting side</h3>
+      <p>Unless Settings fixes the side, each frame scores each side by the average visibility of its shoulder, elbow, wrist, hip, knee and ankle. The side with the higher median score across frames is the shooting side; ties go right.</p>
+      <h3>Release estimate</h3>
+      <p>Only frames between 12% and 92% of the clip are candidates. The elbow angle is first smoothed with a 5-frame moving average. For frame <i>i</i> with gap Δ<i>t</i> in milliseconds:</p>
+      <div class="eq"><math display="block"><mrow><msub><mi>S</mi><mi>i</mi></msub><mo>=</mo><mn>2.5</mn><mspace width="0.1em"/><msub><mi>v</mi><mtext>up</mtext></msub><mo>+</mo><mo>max</mo><mo>(</mo><mn>0</mn><mo>,</mo><msub><mi>v</mi><mtext>ext</mtext></msub><mo>)</mo><mo>+</mo><mn>0.9</mn><mo>(</mo><msub><mi>y</mi><mtext>shoulder</mtext></msub><mo>−</mo><msub><mi>y</mi><mtext>wrist</mtext></msub><mo>)</mo><mo>+</mo><mi>g</mi></mrow></math></div>
+      <div class="eq"><math display="block"><mrow><msub><mi>v</mi><mtext>up</mtext></msub><mo>=</mo><mfrac><mrow><mn>1000</mn><mo>(</mo><msub><mi>y</mi><mrow><mtext>wrist</mtext><mo>,</mo><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>y</mi><mrow><mtext>wrist</mtext><mo>,</mo><mi>i</mi></mrow></msub><mo>)</mo></mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mfrac><mspace width="1.5em"/><msub><mi>v</mi><mtext>ext</mtext></msub><mo>=</mo><mfrac><mrow><mn>1000</mn><mo>(</mo><msub><mi>θ</mi><mrow><mtext>elbow</mtext><mo>,</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>θ</mi><mrow><mtext>elbow</mtext><mo>,</mo><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo></mrow><mrow><mn>180</mn><mspace width="0.1em"/><mi>Δ</mi><mi>t</mi></mrow></mfrac><mspace width="1.5em"/><mi>g</mi><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left"><mtr><mtd><mn>0.25</mn></mtd><mtd><msub><mi>θ</mi><mtext>elbow</mtext></msub><mo>≥</mo><msup><mn>115</mn><mo>°</mo></msup></mtd></mtr><mtr><mtd><mo>−</mo><mn>0.5</mn></mtd><mtd><mtext>otherwise</mtext></mtd></mtr></mtable></mrow></mrow></math><span class="cap">findReleaseIndex: the highest-scoring frame wins (default 55% through the clip). A fast-rising wrist above the shoulder on a nearly straight arm scores highest. Dragging the slider replaces this with the nearest frame you chose.</span></div>
+      <h3>Phases</h3>
+      <figure aria-label="Shot phase timeline">
+        <svg viewBox="0 0 720 150" role="img" aria-labelledby="phase-t">
+          <title id="phase-t">Timeline from load through takeoff, release and peak to landing, with the hip height curve</title>
+          <path d="M20 112 C 90 112, 120 128, 160 128 C 210 128, 240 100, 300 70 C 360 40, 400 30, 440 30 C 500 30, 540 70, 600 112 L 700 112" fill="none" stroke="var(--accent)" stroke-width="3"/>
+          <g fill="var(--accent)"><circle cx="160" cy="128" r="6"/><circle cx="215" cy="118" r="6"/><circle cx="350" cy="47" r="6"/><circle cx="440" cy="30" r="6"/><circle cx="600" cy="112" r="6"/></g>
+          <g font-family="inherit" font-size="13" text-anchor="middle" fill="var(--ink)">
+            <text x="150" y="148">Load</text><text x="225" y="104">Takeoff</text><text x="350" y="30">Release</text><text x="455" y="18">Peak</text><text x="600" y="138">Landing</text>
+          </g>
+          <text x="20" y="22" font-family="inherit" font-size="12" fill="var(--ink-3)">hip height (up)</text>
+          <line x1="20" y1="140" x2="700" y2="140" stroke="var(--line)"/>
+          <text x="700" y="134" font-family="inherit" font-size="12" text-anchor="end" fill="var(--ink-3)">time</text>
+        </svg>
+      </figure>
+      <div class="tbl"><table>
+        <thead><tr><th>Phase</th><th>Rule</th></tr></thead>
+        <tbody>
+          <tr><td>Load</td><td>The frame at or before release with the smallest knee angle (hip–knee–ankle) on the shooting side.</td></tr>
+          <tr><td>Takeoff (upward motion)</td><td>From load toward release, the first frame where the hip center rises faster than 0.025 image heights per second (hip y smoothed over 3 frames); the frame just before it is used. Falls back to load.</td></tr>
+          <tr><td>Peak</td><td>From load onward, the frame where the hip center is highest.</td></tr>
+          <tr><td>Landing</td><td>After both peak and release, the first frame at least 140 ms after release where the hip center is back within 0.035 of its load height. Falls back to peak plus the load-to-release frame gap.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Metrics</h3>
+      <p>Let <i>w</i> be shoulder width at load (distance between the two shoulder landmarks in image coordinates) and <i>H</i> the hip center (midpoint of both hips). A foot point is the midpoint of heel and foot index, or the ankle if those are hidden.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Metric</th><th>When</th><th>Formula</th></tr></thead>
+        <tbody>
+          <tr><td>Release elbow</td><td>Release</td><td>Angle shoulder–elbow–wrist, shooting side (both sides are also stored)</td></tr>
+          <tr><td>Knee at load</td><td>Load</td><td>Angle hip–knee–ankle, shooting side</td></tr>
+          <tr><td>Hip angle</td><td>Load</td><td>Angle shoulder–hip–knee, shooting side</td></tr>
+          <tr><td>Torso lean</td><td>Release</td><td>atan2(|Δx|, |Δy|) between shoulder center and hip center; 0° is upright</td></tr>
+          <tr><td>Shoulder tilt</td><td>Release</td><td>atan2(|Δy|, |Δx|) between the two shoulders; 0° is level</td></tr>
+          <tr><td>Base width</td><td>Load</td><td>foot-to-foot distance ÷ <i>w</i></td></tr>
+          <tr><td>Forward (jump) drift</td><td>Load → release</td><td>|<i>H</i><sub>x</sub> at release − <i>H</i><sub>x</sub> at load| ÷ <i>w</i></td></tr>
+          <tr><td>Release timing</td><td>Takeoff → release</td><td>time from takeoff frame to release frame, in seconds</td></tr>
+          <tr><td>Landing width</td><td>Landing</td><td>foot-to-foot distance ÷ shoulder width at landing (or <i>w</i>)</td></tr>
+          <tr><td>Landing drift</td><td>Load → landing</td><td>|Δ<i>H</i><sub>x</sub>| ÷ <i>w</i></td></tr>
+          <tr><td>Landing side drift</td><td>Load → landing</td><td>signed Δ<i>H</i><sub>x</sub> ÷ <i>w</i> (positive is toward the right of the frame)</td></tr>
+        </tbody>
+      </table></div>
+      <p>A jump-height proxy is also stored but not shown: the rise of the hip center from load to peak divided by body height (nose to the midpoint of the ankles) at load.</p>
+      <h3>Pose quality</h3>
+      <div class="eq"><math display="block"><mrow><mi>C</mi><mo>=</mo><mtext>clamp</mtext><mrow><mo>(</mo><mn>0.55</mn><mo>·</mo><mfrac><msub><mi>n</mi><mtext>usable</mtext></msub><mi>n</mi></mfrac><mo>+</mo><mn>0.45</mn><mo>·</mo><mover><mi>v</mi><mo>‾</mo></mover><mo>,</mo><mspace width="0.3em"/><mn>0</mn><mo>,</mo><mspace width="0.3em"/><mn>1</mn><mo>)</mo></mrow></mrow></math><span class="cap">v̄ is the mean visibility of the six shooting-side landmarks over all frames. Shown as “pose quality”. A result under 0.22 is rejected with a request for a brighter clip with feet and release hand visible.</span></div>
+      <h3>Consistency against your makes</h3>
+      <p>Using your 30 most recent makes (at least 3), each metric with at least 3 baseline values gives a deviation score from the baseline mean μ and population standard deviation σ:</p>
+      <div class="eq"><math display="block"><mrow><msub><mi>z</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><mo>|</mo><msub><mi>x</mi><mi>k</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>k</mi></msub><mo>|</mo></mrow><mrow><mo>max</mo><mo>(</mo><msub><mi>σ</mi><mi>k</mi></msub><mo>,</mo><mspace width="0.2em"/><mn>0.035</mn><mo>|</mo><msub><mi>μ</mi><mi>k</mi></msub><mo>|</mo><mo>,</mo><mspace width="0.2em"/><mn>0.01</mn><mo>)</mo></mrow></mfrac><mspace width="2em"/><mtext>consistency</mtext><mo>=</mo><mtext>round</mtext><mrow><mo>(</mo><mtext>clamp</mtext><mo>(</mo><mn>100</mn><mo>−</mo><mn>17</mn><mspace width="0.1em"/><mover><mi>z</mi><mo>‾</mo></mover><mo>,</mo><mspace width="0.2em"/><mn>0</mn><mo>,</mo><mspace width="0.2em"/><mn>100</mn><mo>)</mo><mo>)</mo></mrow></mrow></math><span class="cap">calculateConsistency. z̄ is the mean over the eleven metrics that qualify. The spread floor stops a very tight baseline from turning tiny differences into huge scores. The Lab screen shows the average of all saved consistency values.</span></div>
+      <h3>Coaching signal</h3>
+      <p>For each metric with at least 3 makes and 3 misses, the separation strength compares the two means:</p>
+      <div class="eq"><math display="block"><mrow><mi>s</mi><mo>=</mo><mfrac><mrow><mo>|</mo><msub><mi>μ</mi><mtext>miss</mtext></msub><mo>−</mo><msub><mi>μ</mi><mtext>make</mtext></msub><mo>|</mo></mrow><mrow><mo>max</mo><mrow><mo>(</mo><mfrac><mrow><msub><mi>σ</mi><mtext>make</mtext></msub><mo>+</mo><msub><mi>σ</mi><mtext>miss</mtext></msub></mrow><mn>2</mn></mfrac><mo>,</mo><mspace width="0.2em"/><mn>0.04</mn><mo>|</mo><msub><mi>μ</mi><mtext>make</mtext></msub><mo>|</mo><mo>,</mo><mspace width="0.2em"/><mn>0.01</mn><mo>)</mo></mrow></mrow></mfrac></mrow></math><span class="cap">deriveCoachingInsight. The highest s is reported as “… separates your makes most”, with whether misses run higher or lower. It is a personal correlation to test, not a diagnosis.</span></div>
+      <h3>Lab totals</h3>
+      <div class="eq"><math display="block"><mrow><mtext>make rate</mtext><mo>=</mo><mtext>round</mtext><mrow><mo>(</mo><mn>100</mn><mo>·</mo><mfrac><mtext>makes</mtext><mrow><mtext>makes</mtext><mo>+</mo><mtext>misses</mtext></mrow></mfrac><mo>)</mo></mrow></mrow></math><span class="cap">“Not sure” shots are left out of the denominator.</span></div>
+      <h3>Drawing the skeleton</h3>
+      <p>Landmarks are normalized to the source video, but the video is letterboxed inside its stage. The overlay maps them with the same rule as CSS <code>object-fit: contain</code>:</p>
+      <div class="eq"><math display="block"><mrow><mi>k</mi><mo>=</mo><mo>min</mo><mrow><mo>(</mo><mfrac><msub><mi>W</mi><mtext>box</mtext></msub><msub><mi>W</mi><mtext>src</mtext></msub></mfrac><mo>,</mo><mfrac><msub><mi>H</mi><mtext>box</mtext></msub><msub><mi>H</mi><mtext>src</mtext></msub></mfrac><mo>)</mo></mrow><mspace width="1.5em"/><msub><mi>x</mi><mtext>px</mtext></msub><mo>=</mo><mfrac><mrow><msub><mi>W</mi><mtext>box</mtext></msub><mo>−</mo><mi>k</mi><msub><mi>W</mi><mtext>src</mtext></msub></mrow><mn>2</mn></mfrac><mo>+</mo><mi>x</mi><mo>·</mo><mi>k</mi><msub><mi>W</mi><mtext>src</mtext></msub></mrow></math><span class="cap">app/lib/frame-rect.ts: containedObjectRect, and the same for y. Bones whose ends have visibility under 0.35 are skipped.</span></div>
+    </section>
+
+    <section id="architecture">
+      <h2>Architecture and storage</h2>
+      <p class="sub">A Next.js App Router page rendered as a client app, exported as static files for GitHub Pages. There is no app server.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">🧠</div><h4>Pose worker</h4><p>A module Web Worker owns the model. Messages are matched to promises by id; a crash rejects all pending frames.</p></div>
+        <div class="card"><div class="ico">🗄️</div><h4>IndexedDB</h4><p>Database <code>shotlab</code> with stores for shots, videos, settings and pending deletions.</p></div>
+        <div class="card"><div class="ico">📴</div><h4>Service worker</h4><p>Caches the app shell, icons, the model and WebAssembly. Model files are served cache-first; pages network-first with an offline fallback.</p></div>
+        <div class="card"><div class="ico">🎨</div><h4>Theme</h4><p>Light or dark, chosen before first paint from a saved choice or the system setting, shared with the site’s other apps.</p></div>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Store</th><th>Key</th><th>Holds</th></tr></thead>
+        <tbody>
+          <tr><td><code>shots</code></td><td>shot id</td><td>Shot record: result, metrics, pose summary, full pose frames (local only), capture info, note, sync state. Indexed by owner, recorded time and sync status.</td></tr>
+          <tr><td><code>videos</code></td><td>video id</td><td>Original clip blobs with upload status and bytes sent. Indexed by shot, owner and upload status.</td></tr>
+          <tr><td><code>settings</code></td><td><code>app</code></td><td>Shooting side, sample rate, overlay, video switches, units and camera view.</td></tr>
+          <tr><td><code>deletions</code></td><td>shot id</td><td>Deletes waiting to reach the cloud, so a removed shot cannot come back from a stale snapshot.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Sync</h3>
+      <div class="flow">
+        <div class="step"><span class="k">Save</span><b>Local first</b><span>Every shot is written to IndexedDB before anything else.</span></div>
+        <div class="arrow"></div>
+        <div class="step"><span class="k">Sign in</span><b>Google</b><span>Shots saved while signed out can be moved to the account, or left on the device.</span></div>
+        <div class="arrow"></div>
+        <div class="step"><span class="k">Push</span><b>Summaries</b><span>Pending shots upload without pose frames; deletes are flushed.</span></div>
+        <div class="arrow"></div>
+        <div class="step"><span class="k">Listen</span><b>Reconcile</b><span>Cloud snapshots merge into local records.</span></div>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Case</th><th>Rule</th></tr></thead>
+        <tbody>
+          <tr><td>Same shot on both sides</td><td>Newer <code>updatedAt</code> wins. Local pose frames and the local video link are always kept.</td></tr>
+          <tr><td>Missing from the cloud</td><td>A synced local shot is removed only when the snapshot is live, not from cache and with no pending writes.</td></tr>
+          <tr><td>Deleted locally</td><td>Recorded as a pending deletion, removed from the cloud (and its video from Storage), then acknowledged.</td></tr>
+          <tr><td>Signed out</td><td>Shots belong to a local owner and stay on the device; they are hidden while signed in.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Cloud layout: shot summaries at <code>users/{uid}/shots/{shotId}</code> in Firestore, and optional clips at <code>users/{uid}/videos/{shotId}/{videoId}</code> in Cloud Storage, uploaded with resumable uploads.</p>
+    </section>
+
+    <section id="privacy">
+      <h2>Data and privacy</h2>
+      <div class="grid">
+        <div class="card"><div class="ico">📱</div><h4>On-device vision</h4><p>The model, landmark detection and every metric run in your browser. Pose frames are stripped before any cloud write.</p></div>
+        <div class="card"><div class="ico">🔐</div><h4>Owner-only rules</h4><p>Firestore and Storage rules allow each signed-in account to read and write only its own path.</p></div>
+        <div class="card"><div class="ico">🎞️</div><h4>Clips stay local</h4><p>Uploading original videos is off by default. Keeping clips on the device is on by default and can be switched off.</p></div>
+        <div class="card"><div class="ico">📏</div><h4>Validated writes</h4><p>The rules check the shot document’s fields, cap notes at 4,000 characters and tags at 30, and accept only video files up to 500 MB.</p></div>
+      </div>
+      <div class="note"><b>Moving signed-out shots</b><p>After signing in, ShotLab asks before it moves shots saved while signed out. Moving uploads their makes, misses, notes and file names to that account; leaving them keeps that history off the account.</p></div>
+    </section>
+
+    <section id="dev">
+      <h2>Development and deploy</h2>
+      <dl class="kv">
+        <dt>Stack</dt><dd>React 19, Next.js 16 (static export for Pages), Vinext and Vite for local dev, MediaPipe Tasks Vision 1.0.1, idb, Firebase Auth, Firestore and Storage, Tailwind 4.</dd>
+        <dt>Tests</dt><dd>Vitest suites for metric geometry and phases, sampling plans, the letterbox mapping, local and cloud sync reconciliation, and theme and layout rules.</dd>
+        <dt>Node</dt><dd>22.13 or newer.</dd>
+      </dl>
+      <div class="tbl"><table>
+        <thead><tr><th>Command</th><th>Does</th></tr></thead>
+        <tbody>
+          <tr><td><code>npm ci</code></td><td>Install exact dependencies</td></tr>
+          <tr><td><code>npm test</code></td><td>Run the unit tests</td></tr>
+          <tr><td><code>npm run build:pages</code></td><td>Static export to <code>out/</code> with base path <code>/shotlab</code> and trailing slashes</td></tr>
+          <tr><td><code>npm run typecheck</code></td><td>TypeScript check</td></tr>
+          <tr><td><code>npm run lint</code></td><td>ESLint, including accessibility rules</td></tr>
+          <tr><td><code>npm run dev</code></td><td>Local dev server</td></tr>
+        </tbody>
+      </table></div>
+      <div class="flow">
+        <div class="step"><span class="k">CI</span><b>Test</b><span>Unit tests on every push to <code>main</code>.</span></div>
+        <div class="arrow"></div>
+        <div class="step"><span class="k">Build</span><b>Static export</b><span>Next.js writes <code>out/</code>; <code>public/</code> is copied in, including this page.</span></div>
+        <div class="arrow"></div>
+        <div class="step"><span class="k">Check</span><b>Typecheck, lint, artifact</b><span>Model, WebAssembly, worker chunk, icons and base paths must be present.</span></div>
+        <div class="arrow"></div>
+        <div class="step"><span class="k">Ship</span><b>Pages</b><span>Published at <code>/shotlab/</code>.</span></div>
+      </div>
+      <p>This page is a static file at <code>public/documentation/index.html</code>, so the export places it at <code>out/documentation/index.html</code> and it is served at <code>/shotlab/documentation/</code>.</p>
+    </section>
+
+    <section id="faq">
+      <h2>Limits and FAQ</h2>
+      <details class="faq"><summary>Why does it say it could not see a full, stable body?</summary><p>Too few frames had a usable pose. Use a brighter clip, keep your feet and release hand in frame, and don’t pan the camera.</p></details>
+      <details class="faq"><summary>The release frame looks wrong. Does that matter?</summary><p>Yes. Release elbow, torso lean, shoulder tilt, drift, timing and the load search all depend on it. Drag the release slider to the frame where the ball leaves your hand; every metric is recalculated.</p></details>
+      <details class="faq"><summary>Why shoulder widths instead of centimeters?</summary><p>A single uncalibrated camera can’t measure real distances. Dividing by your own shoulder width makes drift and stance comparable between clips filmed from the same spot.</p></details>
+      <details class="faq"><summary>Can one clip hold several shots?</summary><p>Not yet. One shot per clip is the supported workflow, and clips longer than 60 seconds are refused before analysis starts.</p></details>
+      <details class="faq"><summary>When does the coaching signal appear?</summary><p>After at least three makes and three misses with the same metric measured. Until then the Lab shows how many more of each you need.</p></details>
+      <details class="faq"><summary>Is there ball arc or automatic make detection?</summary><p>No. Both need a ball and rim detector, which is planned; the frame format already reserves room for ball and rim positions.</p></details>
+      <details class="faq"><summary>Why can’t I upload videos?</summary><p>Cloud clips need a signed-in Google account and a Storage bucket on Firebase’s pay-as-you-go plan. Shot summaries sync without it.</p></details>
+    </section>
+  </main>
+</div>
+
+<footer><div class="in">
+  <span>ShotLab · harsh.bet</span>
+  <a href="../">Back to ShotLab</a>
+  <a href="https://github.com/Harsh4873/shotlab">Source on GitHub</a>
+</div></footer>
+
+<script>
+(function(){
+  var nav=document.querySelector('nav.toc details'),secs=[].slice.call(document.querySelectorAll('main section[id]'));
+  secs.forEach(function(s,i){
+    var h=s.querySelector('h2');if(!h)return;
+    if(!h.querySelector('.n')){var n=document.createElement('span');n.className='n';n.textContent=String(i+1).padStart(2,'0');h.prepend(n)}
+    var a=document.createElement('a');a.href='#'+s.id;a.textContent=h.textContent.replace(/^\d+/,'').trim();nav.appendChild(a);
+  });
+  if(matchMedia('(max-width:900px)').matches)nav.open=false;
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'&&matchMedia('(max-width:900px)').matches)nav.open=false});
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-20% 0px -70% 0px'});
+    secs.forEach(function(s){io.observe(s)});
+  }
+})();
+</script>
+</body>
+</html>

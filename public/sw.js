@@ -54,8 +54,13 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone();
-          void caches.open(CACHE_VERSION).then((cache) => cache.put(APP_ROOT, copy));
+          // Only the app shell is stored as the offline page. Other pages under the
+          // scope, such as documentation/, must not replace it.
+          const appPath = new URL(APP_ROOT).pathname;
+          if (url.pathname === appPath || url.pathname === `${appPath}index.html`) {
+            const copy = response.clone();
+            void caches.open(CACHE_VERSION).then((cache) => cache.put(APP_ROOT, copy));
+          }
           return response;
         })
         .catch(() => caches.match(APP_ROOT).then((cached) => cached || Response.error())),

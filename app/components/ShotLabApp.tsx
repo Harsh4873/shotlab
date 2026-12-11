@@ -1050,7 +1050,7 @@ function SettingsScreen({
         )}
       </section>
 
-      <aside className="privacy-card"><ShieldCheck size={19} /><div><b>Privacy by architecture</b><p>Landmark detection and metric calculation run in your browser. Shot summaries only reach Firebase after you sign in.</p></div></aside>
+      <aside className="privacy-card"><ShieldCheck size={19} /><div><b>Privacy by architecture</b><p>Landmark detection and metric calculation run in your browser. Shot summaries only reach Firebase after you sign in. <a className="docs-link" href="documentation/">How ShotLab works (docs)</a></p></div></aside>
     </div>
   );
 }
@@ -1789,6 +1789,7 @@ export function ShotLabApp() {
             <StatusPill user={user} />
             <ThemeToggle />
           </div>
+          <a className="sidebar-docs-link" href="documentation/">Docs</a>
         </div>
       </aside>
 

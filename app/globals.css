@@ -1547,6 +1547,18 @@ button:disabled {
   color: var(--paper);
 }
 
+.privacy-card .docs-link,
+.sidebar-docs-link {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sidebar-docs-link {
+  width: fit-content;
+  font-size: 11px;
+}
+
 .save-shot-panel {
   display: grid;
   grid-template-columns: minmax(180px, 0.7fr) minmax(250px, 1fr);

@@ -34,7 +34,7 @@ For best results, place the phone in landscape at roughly chest height, use a si
 
 ## Stack
 
-- React 19 + Vinext + Vite
+- Next.js 16 and React 19, exported as a static site
 - `@mediapipe/tasks-vision` 1.0.1
 - MediaPipe Pose Landmarker Lite float16 v1
 - IndexedDB via `idb`

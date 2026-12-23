@@ -205,7 +205,7 @@ describe("deriveCoachingInsight", () => {
     const insight = deriveCoachingInsight(outcomeShots(2));
 
     expect(insight.metric).toBeUndefined();
-    expect(insight.title).toBe("Your personal pattern is still forming");
+    expect(insight.title).toBe("Not enough shots to compare yet");
     expect(insight.detail).toContain("1 more make and miss");
   });
 
@@ -214,7 +214,7 @@ describe("deriveCoachingInsight", () => {
 
     expect(insight.metric).toBe("elbowAngleDeg");
     expect(insight.strength).toBeGreaterThan(0);
-    expect(insight.title).toContain("Release elbow");
-    expect(insight.detail).toContain("personal correlation");
+    expect(insight.title).toContain("release elbow");
+    expect(insight.detail).toContain("may be chance");
   });
 });

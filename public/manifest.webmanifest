@@ -1,7 +1,7 @@
 {
-  "name": "ShotLab — Basketball Form Lab",
+  "name": "ShotLab",
   "short_name": "ShotLab",
-  "description": "On-device basketball shot form analysis and personal make/miss comparisons.",
+  "description": "Measures your shooting form from a phone video and compares your makes with your misses.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

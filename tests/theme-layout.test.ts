@@ -64,17 +64,6 @@ describe("narrow hero containment", () => {
     return Number(match?.[1]);
   }
 
-  function rotation(block: string): number {
-    const match = /rotate\((-?\d+(?:\.\d+)?)deg\)/.exec(block);
-    expect(match, "the decoration must declare its rotation").not.toBeNull();
-    return Number(match?.[1]);
-  }
-
-  function rotatedWidth(width: number, height: number, degrees: number): number {
-    const radians = Math.abs(degrees) * Math.PI / 180;
-    return Math.abs(width * Math.cos(radians)) + Math.abs(height * Math.sin(radians));
-  }
-
   function horizontalContentPadding(): number {
     const content = rule(tablet, ".screen-content {");
     const match = /padding:\s*(-?\d+(?:\.\d+)?)px\s+(-?\d+(?:\.\d+)?)px/.exec(content);
@@ -82,41 +71,18 @@ describe("narrow hero containment", () => {
     return Number(match?.[2]);
   }
 
-  it("keeps the release card in flow and the court decoration inside narrow viewports", () => {
+  it("keeps the pose figure in flow and inside narrow viewports", () => {
     expect(css).toMatch(/\*\s*{\s*box-sizing:\s*border-box;/);
 
     const padding = horizontalContentPadding();
-    const release = rule(mobile, ".hero-release-card {");
-    expect(release).toMatch(/position:\s*relative/);
-    expect(release).not.toMatch(/position:\s*absolute/);
-    expect(release).not.toMatch(/bottom:\s*-/);
-    expect(release).toMatch(/max-width:\s*100%/);
-    const releaseWidth = dimension(release, "width", "px");
-    const releaseHeight = dimension(release, "height", "px");
-    expect(releaseWidth).toBeGreaterThan(0);
-    expect(releaseHeight).toBeGreaterThan(0);
-
-    const court = rule(mobile, ".hero-court-lines {");
-    const courtLeft = dimension(court, "left", "%") / 100;
-    const courtRight = dimension(court, "right", "%") / 100;
-    const courtHeight = dimension(court, "height", "px");
-    const courtRotation = rotation(court);
-    expect(courtLeft).toBeGreaterThanOrEqual(0);
-    expect(courtRight).toBeGreaterThanOrEqual(0);
-    expect(courtLeft + courtRight).toBeLessThan(1);
-    expect(courtHeight).toBeGreaterThan(0);
+    const figure = rule(mobile, ".hero-figure {");
+    expect(figure).not.toMatch(/position:\s*absolute/);
+    expect(figure).toMatch(/max-width:\s*100%/);
+    const width = dimension(figure, "width", "px");
+    expect(width).toBeGreaterThan(0);
 
     for (const viewport of [320, 390, 680]) {
-      expect(releaseWidth, `release card width at ${viewport}px`).toBeLessThanOrEqual(viewport - 2 * padding);
-
-      const heroWidth = viewport - 2 * padding;
-
-      // The court has auto width resolved by its percentage left/right insets.
-      const courtWidth = heroWidth * (1 - courtLeft - courtRight);
-      const courtCentre = heroWidth * courtLeft + courtWidth / 2;
-      const courtMaxX = padding + courtCentre
-        + rotatedWidth(courtWidth, courtHeight, courtRotation) / 2;
-      expect(courtMaxX, `court decoration max-x at ${viewport}px`).toBeLessThanOrEqual(viewport);
+      expect(width, `pose figure width at ${viewport}px`).toBeLessThanOrEqual(viewport - 2 * padding);
     }
   });
 });

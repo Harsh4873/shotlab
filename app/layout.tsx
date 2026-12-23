@@ -8,11 +8,11 @@ const siteUrl = new URL("https://harsh.bet/shotlab/");
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: {
-    default: "ShotLab — Your basketball form, measured",
-    template: "%s · ShotLab",
+    default: "ShotLab: basketball shot analysis",
+    template: "%s - ShotLab",
   },
   description:
-    "Private, on-device basketball shot analysis with pose metrics, personal make/miss comparisons, and optional Firebase sync.",
+    "Measures your shooting form from a phone video and compares your makes with your misses. The video is analyzed on your device.",
   applicationName: "ShotLab",
   manifest: "manifest.webmanifest",
   alternates: {
@@ -33,15 +33,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteUrl,
-    title: "ShotLab — Every rep leaves evidence.",
+    title: "ShotLab: basketball shot analysis",
     description:
-      "On-device pose analysis that learns the difference between your makes and misses.",
-    images: [{ url: "og.png", width: 1200, height: 630, alt: "ShotLab basketball form analysis" }],
+      "Measures your shooting form from a phone video and compares your makes with your misses.",
+    images: [{ url: "og.png", width: 1200, height: 630, alt: "ShotLab, with a diagram of the joints it measures at release" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ShotLab — Every rep leaves evidence.",
-    description: "Private basketball pose analysis and your own make/miss baseline.",
+    title: "ShotLab: basketball shot analysis",
+    description: "Measures your shooting form from a phone video and compares your makes with your misses.",
     images: ["og.png"],
   },
 };
@@ -51,7 +51,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#eef1ee" },
+    { media: "(prefers-color-scheme: light)", color: "#f1f3f1" },
     { media: "(prefers-color-scheme: dark)", color: "#0b0e11" },
   ],
   colorScheme: "light dark",

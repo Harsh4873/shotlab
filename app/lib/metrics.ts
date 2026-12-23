@@ -637,10 +637,10 @@ export function deriveCoachingInsight(shots: ShotRecord[]): CoachingInsight {
       ),
     );
     return {
-      title: "Your personal pattern is still forming",
+      title: "Not enough shots to compare yet",
       detail: remaining
-        ? `Log at least ${remaining} more make${remaining === 1 ? "" : "s"} and miss${remaining === 1 ? "" : "es"} to unlock a reliable comparison.`
-        : "Keep recording from the same phone position so the comparison stays meaningful.",
+        ? `Log at least ${remaining} more make${remaining === 1 ? "" : "s"} and miss${remaining === 1 ? "" : "es"} to compare them.`
+        : "Keep filming from the same spot so shots can be compared.",
     };
   }
 
@@ -649,8 +649,8 @@ export function deriveCoachingInsight(shots: ShotRecord[]): CoachingInsight {
   const direction =
     (comparison.missed.mean ?? 0) > (comparison.made.mean ?? 0) ? "higher" : "lower";
   return {
-    title: `${comparison.label} separates your makes most`,
-    detail: `Your misses run ${direction} here than your makes. Treat this as a personal correlation, then test it over the next session.`,
+    title: `Biggest difference: ${comparison.label.toLowerCase()}`,
+    detail: `Your misses are ${direction} than your makes. It may be chance, so check it again next session.`,
     metric: comparison.key,
     strength: strongest.strength,
   };

@@ -3,7 +3,6 @@
 import {
   Activity,
   ArrowLeft,
-  BarChart3,
   Camera,
   Check,
   ChevronRight,
@@ -12,7 +11,6 @@ import {
   Cloud,
   CloudOff,
   Download,
-  Gauge,
   History,
   Home,
   LoaderCircle,
@@ -24,8 +22,6 @@ import {
   RotateCcw,
   Settings,
   ShieldCheck,
-  Sparkles,
-  Target,
   Trash2,
   Upload,
   Video,
@@ -76,6 +72,7 @@ import {
   type ShotResult,
 } from "../lib/types";
 import { PoseOverlay } from "./PoseOverlay";
+import { PoseFigure } from "./PoseFigure";
 import { ThemeToggle } from "./ThemeToggle";
 
 type Screen = "home" | "analyze" | "history" | "settings";
@@ -307,12 +304,10 @@ function StatusPill({ user, compact = false }: { user: ShotLabUser | null; compa
 }
 
 function SectionHeading({
-  eyebrow,
   title,
   action,
   titleLevel = "h2",
 }: {
-  eyebrow?: string;
   title: string;
   action?: ReactNode;
   titleLevel?: "h1" | "h2";
@@ -321,7 +316,6 @@ function SectionHeading({
   return (
     <div className="section-heading">
       <div>
-        {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
         <TitleTag>{title}</TitleTag>
       </div>
       {action}
@@ -370,12 +364,10 @@ function MetricGrid({ metrics }: { metrics: ShotMetrics }) {
 
 function HomeScreen({
   shots,
-  user,
   onAnalyze,
   onHistory,
 }: {
   shots: ShotRecord[];
-  user: ShotLabUser | null;
   onAnalyze(): void;
   onHistory(shot?: ShotRecord): void;
 }) {
@@ -393,44 +385,28 @@ function HomeScreen({
   return (
     <div className="screen-content home-screen">
       <section className="hero-card">
-        <div className="hero-court-lines" aria-hidden="true" />
         <div className="hero-copy">
-          <p className="eyebrow light">YOUR FORM. YOUR DATA.</p>
-          <h1>EVERY REP<br />LEAVES EVIDENCE.</h1>
+          <h1>Film a shot, check your form</h1>
           <p>
-            Film one shot. ShotLab measures the motion on this device and learns what separates your makes from your misses.
+            ShotLab tracks your body in the video and measures your elbow, knees, lean and drift. Mark makes and misses to see how they differ.
           </p>
-          <button className="primary-button light-button" type="button" onClick={onAnalyze}>
+          <button className="primary-button" type="button" onClick={onAnalyze}>
             <Camera size={19} /> Analyze a shot
           </button>
         </div>
-        <div className="hero-release-card" aria-hidden="true">
-          <span>RELEASE</span>
-          <strong>164°</strong>
-          <div className="mini-skeleton">
-            <i className="head" />
-            <i className="body" />
-            <i className="arm-one" />
-            <i className="arm-two" />
-            <i className="leg-one" />
-            <i className="leg-two" />
-          </div>
-        </div>
+        <PoseFigure />
       </section>
 
       <section>
-        <SectionHeading eyebrow="THIS DEVICE" title="Your training pulse" />
+        <SectionHeading title="Your shots" />
         <div className="pulse-grid">
           <article className="pulse-card">
-            <div className="pulse-icon orange"><Target size={20} /></div>
             <div><span>Shots logged</span><strong>{shots.length || "0"}</strong></div>
           </article>
           <article className="pulse-card">
-            <div className="pulse-icon lime"><Gauge size={20} /></div>
             <div><span>Make rate</span><strong>{makeRate === undefined ? "—" : `${makeRate}%`}</strong></div>
           </article>
           <article className="pulse-card">
-            <div className="pulse-icon blue"><Activity size={20} /></div>
             <div><span>Consistency</span><strong>{averageConsistency === undefined ? "—" : `${averageConsistency}%`}</strong></div>
           </article>
         </div>
@@ -438,9 +414,7 @@ function HomeScreen({
 
       <div className="home-two-column">
         <section className="insight-card">
-          <div className="insight-icon"><Sparkles size={20} /></div>
           <div>
-            <p className="eyebrow">PERSONAL COACHING SIGNAL</p>
             <h3>{insight.title}</h3>
             <p>{insight.detail}</p>
           </div>
@@ -452,8 +426,7 @@ function HomeScreen({
             <span className="setup-player"><i /><b /><em /></span>
           </div>
           <div>
-            <p className="eyebrow">BETTER INPUT, BETTER SIGNAL</p>
-            <h3>Set the phone once.</h3>
+            <h3>Where to put the phone</h3>
             <ul className="check-list compact">
               <li><Check size={15} /> Landscape, fixed, chest height</li>
               <li><Check size={15} /> Full body and hoop visible</li>
@@ -465,7 +438,6 @@ function HomeScreen({
 
       <section>
         <SectionHeading
-          eyebrow={user ? "SYNCED HISTORY" : "LOCAL HISTORY"}
           title="Recent shots"
           action={shots.length ? (
             <button className="text-button" type="button" onClick={() => onHistory()}>View all <ChevronRight size={16} /></button>
@@ -492,7 +464,7 @@ function HomeScreen({
         ) : (
           <div className="empty-state">
             <span className="empty-state-icon"><Video size={24} /></span>
-            <div><h3>Your first rep starts the baseline.</h3><p>Record from the same angle each time so your comparisons mean something.</p></div>
+            <div><h3>No shots yet</h3><p>Record from the same angle each time so your shots can be compared.</p></div>
             <button className="secondary-button" type="button" onClick={onAnalyze}><Plus size={17} /> Add first shot</button>
           </div>
         )}
@@ -505,14 +477,13 @@ function SetupChecklist() {
   return (
     <section className="capture-guide">
       <div>
-        <p className="eyebrow">PHONE PLACEMENT</p>
-        <h3>Give the model a clean look.</h3>
-        <p>Single-camera measurements are most useful when the angle stays repeatable.</p>
+        <h3>Where to put the phone</h3>
+        <p>Shots only compare well when they are filmed from the same angle.</p>
       </div>
       <ol>
-        <li><span>01</span><div><b>Turn landscape</b><small>Use the native camera for the best frame rate.</small></div></li>
-        <li><span>02</span><div><b>Frame body + hoop</b><small>Keep feet, release hand, and landing in view.</small></div></li>
-        <li><span>03</span><div><b>Lock the position</b><small>Chest height, side or 45°, no handheld pan.</small></div></li>
+        <li><span>1</span><div><b>Turn landscape</b><small>Use the native camera for the best frame rate.</small></div></li>
+        <li><span>2</span><div><b>Frame your body and the hoop</b><small>Keep feet, release hand, and landing in view.</small></div></li>
+        <li><span>3</span><div><b>Keep it still</b><small>Chest height, from the side or at 45°.</small></div></li>
       </ol>
     </section>
   );
@@ -554,15 +525,14 @@ function AnalysisResults({
     <>
       <section className="result-hero">
         <div>
-          <p className="eyebrow">POSE ESTIMATE</p>
-          <h2>Release frame found.</h2>
+          <h2>Release frame</h2>
           <p>
-            ShotLab used wrist rise and arm extension to find the likely release. Drag the frame control if the ball leaves your hand earlier or later.
+            Picked from your wrist rise and arm extension. Drag the slider if the ball leaves your hand earlier or later.
           </p>
         </div>
         <div className="confidence-ring">
           <strong>{Math.round((analysis.metrics.confidence ?? 0) * 100)}%</strong>
-          <span>pose quality</span>
+          <span>Pose quality</span>
         </div>
       </section>
 
@@ -596,12 +566,12 @@ function AnalysisResults({
       </section>
 
       <section>
-        <SectionHeading eyebrow="THIS REP" title="Form snapshot" />
+        <SectionHeading title="Measurements" />
         <MetricGrid metrics={analysis.metrics} />
       </section>
 
       <section className="comparison-card card-panel">
-        <SectionHeading eyebrow="PERSONAL BASELINE" title="Compare to your makes" />
+        <SectionHeading title="Compared with your makes" />
         {history.filter((shot) => shot.result === "made").length ? (
           <div className="comparison-table">
             <div className="comparison-row header"><span>Metric</span><span>This shot</span><span>Makes avg</span></div>
@@ -614,13 +584,13 @@ function AnalysisResults({
             ))}
           </div>
         ) : (
-          <p className="comparison-empty">Mark a few makes to turn this table into your own baseline.</p>
+          <p className="comparison-empty">Mark a few makes to compare this shot with them.</p>
         )}
       </section>
 
       <aside className="accuracy-note">
         <ShieldCheck size={20} />
-        <p><b>Useful, not laboratory 3D.</b> Angles and relative movement are repeatable when the phone stays fixed. Drift is shown in shoulder-width units, not fake centimeters.</p>
+        <p><b>How accurate is this?</b> Angles and movement are repeatable when the phone stays still. Drift is in shoulder widths, because one camera can’t measure centimeters.</p>
       </aside>
     </>
   );
@@ -680,8 +650,7 @@ function AnalyzeScreen({
   return (
     <div className="screen-content analyze-screen">
       <SectionHeading
-        eyebrow="ON-DEVICE ANALYSIS"
-        title={phase === "pick" ? "Film one clean rep." : phase === "result" ? "Review the evidence." : "Prepare the clip."}
+        title={phase === "pick" ? "New shot" : phase === "result" ? "Your shot" : "Analyze this clip"}
         titleLevel="h1"
         action={phase !== "pick" ? <button className="text-button" type="button" onClick={onReset} disabled={saving}><RotateCcw size={15} /> Start over</button> : null}
       />
@@ -712,11 +681,10 @@ function AnalyzeScreen({
               }}
             />
             <span className="dropzone-orbit"><Camera size={31} /></span>
-            <p className="eyebrow">NEW SHOT CLIP</p>
-            <h2>Record or choose a video.</h2>
-            <p>One shot per clip works best for this first version.</p>
+            <h2>Record or choose a video</h2>
+            <p>Use one shot per clip.</p>
             <span className="primary-button"><Upload size={18} /> Choose video</span>
-            <small><LockKeyhole size={13} /> Pose analysis stays on this device.</small>
+            <small><LockKeyhole size={13} /> The video is analyzed on this device.</small>
           </label>
           {error ? <div className="inline-error"><CircleX size={18} /> {error}</div> : null}
           <SetupChecklist />
@@ -744,7 +712,7 @@ function AnalyzeScreen({
             <section className="ready-panel card-panel">
               <div>
                 <span className="ready-icon"><Zap size={21} /></span>
-                <div><h3>Ready for pose tracking</h3><p>About {settings.analysisFps} frames per second, capped for phone performance.</p></div>
+                <div><h3>Ready to analyze</h3><p>About {settings.analysisFps} frames per second. You can change that in Settings.</p></div>
               </div>
               <button className="primary-button" type="button" onClick={onAnalyze}><Activity size={18} /> Analyze form</button>
             </section>
@@ -780,9 +748,8 @@ function AnalyzeScreen({
               />
               <section className="save-shot-panel card-panel">
                 <div>
-                  <p className="eyebrow">LABEL THE REP</p>
-                  <h3>What happened?</h3>
-                  <p>This is what turns your own shots into the coaching dataset.</p>
+                  <h3>Did it go in?</h3>
+                  <p>ShotLab compares your makes with your misses.</p>
                 </div>
                 <OutcomePicker value={outcome} onChange={onOutcome} />
                 <label className="notes-field">
@@ -923,10 +890,9 @@ function HistoryScreen({
 
   return (
     <div className="screen-content history-screen">
-      <SectionHeading eyebrow="PERSONAL DATASET" title="Shot history" titleLevel="h1" />
+      <SectionHeading title="Shot history" titleLevel="h1" />
       <section className="insight-card history-insight">
-        <div className="insight-icon"><BarChart3 size={20} /></div>
-        <div><p className="eyebrow">STRONGEST SIGNAL</p><h3>{insight.title}</h3><p>{insight.detail}</p></div>
+        <div><h3>{insight.title}</h3><p>{insight.detail}</p></div>
       </section>
 
       <div className="segmented-control" role="group" aria-label="Filter shot history">
@@ -955,12 +921,12 @@ function HistoryScreen({
           })}
         </div>
       ) : (
-        <div className="empty-state stacked"><span className="empty-state-icon"><History size={24} /></span><div><h3>No shots in this view.</h3><p>Analyze a clip, then mark it made or missed.</p></div></div>
+        <div className="empty-state stacked"><span className="empty-state-icon"><History size={24} /></span><div><h3>No shots here</h3><p>Analyze a clip, then mark it made or missed.</p></div></div>
       )}
 
       {shots.length ? (
         <section className="card-panel outcome-summary">
-          <SectionHeading eyebrow="MAKES VS MISSES" title="Your emerging ranges" />
+          <SectionHeading title="Makes and misses" />
           <div className="comparison-table">
             <div className="comparison-row header"><span>Metric</span><span>Makes</span><span>Misses</span></div>
             {comparison.map((item) => (
@@ -1007,11 +973,11 @@ function SettingsScreen({
 }) {
   return (
     <div className="screen-content settings-screen">
-      <SectionHeading eyebrow="CONTROL CENTER" title="ShotLab settings" titleLevel="h1" />
+      <SectionHeading title="Settings" titleLevel="h1" />
 
       <section className="account-card card-panel">
         <div className="account-icon">{user ? <Cloud size={23} /> : <CloudOff size={23} />}</div>
-        <div><p className="eyebrow">FIREBASE SYNC</p><h3>{user ? user.displayName ?? user.email ?? "Google account" : "Use ShotLab on every screen"}</h3><p>{user ? "Shot summaries stay synced across your phone and laptop." : "Sign in with Google to sync metrics and history. Your raw videos stay local unless you opt in."}</p></div>
+        <div><h3>{user ? user.displayName ?? user.email ?? "Google account" : "Sync across devices"}</h3><p>{user ? "Shot summaries sync between your phone and laptop." : "Sign in with Google to sync measurements and history. Videos stay on this device unless you turn uploads on."}</p></div>
         {user ? (
           <button className="secondary-button" type="button" onClick={onSignOut}><LogOut size={16} /> Sign out</button>
         ) : (
@@ -1020,13 +986,13 @@ function SettingsScreen({
       </section>
 
       <section className="settings-group card-panel">
-        <div className="settings-group-title"><Upload size={18} /><div><h3>Video storage</h3><p>Metrics are tiny. Original clips are not.</p></div></div>
+        <div className="settings-group-title"><Upload size={18} /><div><h3>Video storage</h3><p>Measurements take almost no space. Clips do.</p></div></div>
         <Toggle checked={settings.autoUploadVideos} onChange={(value) => onSettings({ autoUploadVideos: value })} label="Upload original videos" detail="Off by default. Requires Firebase’s pay-as-you-go Storage plan." />
         <Toggle checked={settings.keepLocalVideos} onChange={(value) => onSettings({ keepLocalVideos: value })} label="Keep clips on this device" detail="Lets you revisit the source without using cloud storage." />
       </section>
 
       <section className="settings-group card-panel">
-        <div className="settings-group-title"><Activity size={18} /><div><h3>Analysis</h3><p>Tune the balance between detail and phone speed.</p></div></div>
+        <div className="settings-group-title"><Activity size={18} /><div><h3>Analysis</h3><p>More frames give more detail and take longer.</p></div></div>
         <label className="setting-row select-row" htmlFor="shotlab-shooting-side" aria-label="Shooting side">
           <span><b>Shooting side</b><small>Auto uses the most visible arm.</small></span>
           <select id="shotlab-shooting-side" value={settings.handedness} onChange={(event) => onSettings({ handedness: event.target.value as Handedness })}>
@@ -1042,7 +1008,7 @@ function SettingsScreen({
       </section>
 
       <section className="settings-group card-panel">
-        <div className="settings-group-title"><Download size={18} /><div><h3>Install ShotLab</h3><p>Keep it on your home screen for faster gym access.</p></div></div>
+        <div className="settings-group-title"><Download size={18} /><div><h3>Install ShotLab</h3><p>Add it to your home screen.</p></div></div>
         {installPrompt ? (
           <button className="secondary-button wide" type="button" onClick={onInstall}><Download size={17} /> Add to home screen</button>
         ) : (
@@ -1050,7 +1016,7 @@ function SettingsScreen({
         )}
       </section>
 
-      <aside className="privacy-card"><ShieldCheck size={19} /><div><b>Privacy by architecture</b><p>Landmark detection and metric calculation run in your browser. Shot summaries only reach Firebase after you sign in. <a className="docs-link" href="documentation/">How ShotLab works (docs)</a></p></div></aside>
+      <aside className="privacy-card"><ShieldCheck size={19} /><div><b>Privacy</b><p>Videos are analyzed in your browser. Shot summaries are only uploaded if you sign in. <a className="docs-link" href="documentation/">How ShotLab works (docs)</a></p></div></aside>
     </div>
   );
 }
@@ -1578,7 +1544,7 @@ export function ShotLabApp() {
             originalFileName: clip.name,
             contentType: clip.type,
             onProgress: (state) => {
-              setNotice({ tone: "success", text: `Uploading original video · ${Math.round(state.progressPct)}%` });
+              setNotice({ tone: "success", text: `Uploading original video, ${Math.round(state.progressPct)}%` });
             },
           });
           shot = await localShotStore.update(shotId, {
@@ -1761,7 +1727,6 @@ export function ShotLabApp() {
     return (
       <HomeScreen
         shots={visibleShots}
-        user={user}
         onAnalyze={() => navigate("analyze")}
         onHistory={(shot) => {
           setSelectedHistoryShot(shot ?? null);
@@ -1784,7 +1749,7 @@ export function ShotLabApp() {
           })}
         </nav>
         <div className="sidebar-bottom">
-          <div className="local-ai-note"><ShieldCheck size={17} /><span><b>On-device vision</b><small>Pose frames stay private.</small></span></div>
+          <div className="local-ai-note"><ShieldCheck size={17} /><span><b>Runs on this device</b><small>Videos aren’t uploaded by default.</small></span></div>
           <div className="sidebar-status-row">
             <StatusPill user={user} />
             <ThemeToggle />

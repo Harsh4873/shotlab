@@ -41,7 +41,7 @@ class PoseWorkerClient {
   private pending = new Map<number, PendingRequest>();
 
   constructor() {
-    this.worker = new Worker(new URL("./pose-worker.ts", import.meta.url), {
+    this.worker = new Worker(assetUrl("/mediapipe/pose-worker.js"), {
       type: "module",
       name: "shotlab-pose",
     });
@@ -57,7 +57,9 @@ class PoseWorkerClient {
       }
     };
     this.worker.onerror = (event) => {
-      const error = new Error(event.message || "The pose worker stopped unexpectedly.");
+      // A browser message here is about our own code, not about the clip, so it is logged rather than shown.
+      if (event.message) console.error("ShotLab pose worker:", event.message);
+      const error = new Error("ShotLab could not start the pose engine in this browser. Reload the page, or try Chrome or Safari.");
       this.pending.forEach(({ reject }) => reject(error));
       this.pending.clear();
     };

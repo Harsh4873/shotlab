@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "shotlab-";
-const CACHE_VERSION = `${CACHE_PREFIX}shell-v4`;
+const CACHE_VERSION = `${CACHE_PREFIX}shell-v5`;
 const APP_ROOT = self.registration.scope;
 const scopedUrl = (path = "") => new URL(path, APP_ROOT).href;
 const CORE_ASSETS = [

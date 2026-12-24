@@ -6,31 +6,24 @@ Live app: [https://harsh.bet/shotlab/](https://harsh.bet/shotlab/)
 
 The app is deliberately local-first: pose inference and metric calculation happen on the device. Firebase is an optional sync layer for shot summaries and, when Cloud Storage is enabled, original clips.
 
-## What the MVP does
+## What it does
 
-- Records or selects a one-shot video clip from a phone
-- Runs the pinned MediaPipe Pose Landmarker Lite model on-device
-- Estimates load, upward-motion, release, jump peak, and landing frames
-- Lets the player correct the estimated release frame
-- Measures release elbow, knee angle at load, hip angle, torso lean, shoulder tilt, base width, jump drift, landing width, landing displacement, and release timing
-- Labels shots as made, missed, or unmarked
-- Compares the current rep with the player’s own makes
-- Finds the strongest emerging make/miss correlation after enough samples
-- Saves shots and optional source videos to IndexedDB
-- Syncs shot summaries across devices with Google sign-in and Firestore
-- Supports opt-in resumable Firebase Storage uploads
-- Installs as a PWA and caches the vision model for repeat use
+- Reads a one-shot clip from a phone, in the browser, with MediaPipe Pose Landmarker.
+- Finds the load, the upward motion, the release, the jump peak and the landing, and lets the player correct the release frame.
+- Measures release elbow, knee angle at the load, hip angle, torso lean, shoulder tilt, base width, jump drift, landing width, landing drift and release timing.
+- Marks each shot made or missed, compares a rep against the player's own makes, and names the strongest make/miss difference once there are enough shots.
+- Saves shots and optional clips to IndexedDB, syncs summaries across a player's devices with Google sign-in, and installs as a PWA.
 
-## Important measurement boundaries
+## What it cannot do
 
-ShotLab is not a laboratory 3D motion-capture system. A single phone is most useful for repeatable 2D angles and relative movement when the camera stays fixed.
+One phone gives a 2D view, so ShotLab is useful for repeatable angles and relative movement, not laboratory motion capture.
 
-- Release is currently a pose-kinematics estimate, not ball-separation detection.
-- Drift and landing displacement are reported in shoulder-width units, not invented centimeters.
-- Arc and automatic make detection are intentionally omitted until a ball/rim detector is added.
-- One clean shot per clip is the supported MVP workflow.
+- Release is estimated from body kinematics, not from seeing the ball leave the hand.
+- Drift and landing displacement are in shoulder widths, because one camera cannot measure centimetres.
+- Arc and automatic make detection wait for a ball and rim detector.
+- One clean shot per clip.
 
-For best results, place the phone in landscape at roughly chest height, use a side or 45-degree view, keep the full body and hoop visible, and do not pan the camera.
+Film in landscape at chest height, from the side or at 45°, with the full body and the hoop in frame, and do not pan.
 
 ## Stack
 

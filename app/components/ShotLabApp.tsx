@@ -279,9 +279,7 @@ function mergeShots(local: ShotRecord[], incoming: ShotRecord[]) {
 function Brand() {
   return (
     <div className="brand-lockup" aria-label="ShotLab">
-      <span className="brand-ball" aria-hidden="true">
-        <span />
-      </span>
+      <img className="brand-ball" src="icons/icon-192.png" alt="" width="34" height="34" />
       <span className="brand-word">
         SHOT<span>LAB</span>
       </span>

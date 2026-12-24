@@ -178,41 +178,9 @@ button:disabled {
 }
 
 .brand-ball {
-  position: relative;
-  display: inline-block;
-  width: 30px;
-  height: 30px;
-  overflow: hidden;
-  border-radius: 50%;
-  background: var(--orange);
-  box-shadow: inset -5px -5px 10px rgba(53, 15, 0, 0.28);
-}
-
-.brand-ball::before,
-.brand-ball::after,
-.brand-ball span {
-  position: absolute;
-  content: "";
-  border: 1.5px solid rgba(15, 18, 20, 0.78);
-  border-radius: 50%;
-}
-
-.brand-ball::before {
-  inset: -10px 10px -10px -10px;
-}
-
-.brand-ball::after {
-  inset: -10px -10px -10px 10px;
-}
-
-.brand-ball span {
-  top: 14px;
-  left: -4px;
-  width: 38px;
-  height: 1px;
-  border-width: 1px 0 0;
-  border-radius: 0;
-  transform: rotate(-16deg);
+  display: block;
+  width: 34px;
+  height: 34px;
 }
 
 .sidebar-new-button,

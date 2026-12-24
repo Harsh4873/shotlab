@@ -49,8 +49,14 @@ export function activeTheme(): Theme {
   return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
 
+/** The phone's status bar follows the header in both themes. */
+const STATUS_BAR = { light: "#ffffff", dark: "#0b0e11" } as const;
+
 export function applyTheme(theme: Theme): void {
   document.documentElement.dataset.theme = theme;
+  document
+    .querySelectorAll('meta[name="theme-color"]')
+    .forEach((tag) => tag.setAttribute("content", STATUS_BAR[theme]));
 }
 
 export function persistTheme(theme: Theme): void {

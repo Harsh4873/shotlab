@@ -60,7 +60,8 @@ jobs:
           test -f out/models/pose_landmarker_lite.task
           test -f out/mediapipe/wasm/vision_wasm_internal.wasm
           test -f out/icons/icon-192.png
-          find out/_next/static/chunks -type f -name 'shotlab-pose*.js' -print -quit | grep -q .
+          test -f out/mediapipe/pose-worker.js
+          test -f out/mediapipe/vision_bundle.mjs
           grep -Fq '/shotlab/_next/' out/index.html
           grep -Fq '<link rel="canonical" href="https://harsh.bet/shotlab/"' out/index.html
           grep -Fq '"start_url": "./"' out/manifest.webmanifest
